@@ -273,10 +273,11 @@ section {
 }
 
 .price {
-  font-size: 34px;
+  font-size: clamp(20px, 2.5vw, 30px);
   font-weight: 900;
   margin: 20px 0 8px;
-  letter-spacing: -1.5px;
+  letter-spacing: -1px;
+  overflow-wrap: anywhere;
 }
 
 .price span {
@@ -347,12 +348,40 @@ section {
 
 .portfolio-preview {
   height: 175px;
-  background: linear-gradient(135deg,#173c88,#367cff,#111a36);
+  background: radial-gradient(circle at 75% 30%,#5ee7ff55,transparent 32%),linear-gradient(135deg,#173c88,#367cff,#111a36);
   display: grid;
   place-items: center;
   font-size: 22px;
   font-weight: 900;
   letter-spacing: 2px;
+  position: relative;
+  overflow: hidden;
+}
+
+.portfolio-card:nth-child(2) .portfolio-preview {
+  background: radial-gradient(circle at 25% 70%,#ff9e5655,transparent 32%),linear-gradient(135deg,#271c4c,#b74862,#111a36);
+}
+
+.portfolio-card:nth-child(3) .portfolio-preview {
+  background: radial-gradient(circle at 75% 30%,#e6c87855,transparent 32%),linear-gradient(135deg,#173e45,#387b70,#111a36);
+}
+
+.portfolio-preview span {
+  text-align: center;
+  text-shadow: 0 3px 18px #0009;
+}
+
+.portfolio-visit {
+  display: inline-block;
+  margin-top: 14px;
+  color: #8eb5ff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.portfolio-visit:hover {
+  color: white;
 }
 
 .portfolio-info { padding: 20px; }
@@ -425,6 +454,18 @@ section {
   margin-bottom: 30px;
 }
 
+.contact-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.contact-buttons a {
+  background: #167b54;
+  color: white;
+}
+
 footer {
   padding: 35px 8%;
   background: #070b15;
@@ -437,6 +478,30 @@ footer {
 }
 
 footer strong { color: white; }
+
+.footer-contact {
+  line-height: 2;
+}
+
+.floating-contact {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.floating-contact a {
+  padding: 11px 15px;
+  background: #167b54;
+  color: white;
+  border-radius: 30px;
+  font-size: 10px;
+  font-weight: 800;
+  box-shadow: 0 5px 25px #0006;
+}
 
 .reveal {
   opacity: 0;
@@ -466,6 +531,8 @@ footer strong { color: white; }
   .stats { gap: 25px; }
   .hero h1 { font-size: 47px; }
   footer { flex-direction: column; }
+  .floating-contact { right: 10px; bottom: 10px; }
+  .floating-contact a { padding: 9px 12px; font-size: 9px; }
 }
 </style>
 </head>
@@ -582,52 +649,49 @@ footer strong { color: white; }
 
     <div class="price-card reveal">
       <h3>STARTER</h3>
-      <div class="price">Rp5.000</div>
-      <p>Cocok untuk website sederhana.</p>
+      <div class="price">Rp5.000–Rp10.000</div>
+      <p>Paket website sederhana untuk memulai ide digitalmu.</p>
       <ul class="features">
-        <li>1 halaman website</li>
-        <li>Desain sederhana</li>
-        <li>Responsive HP</li>
-        <li>Informasi teks dan gambar</li>
-        <li>1 kali revisi minor</li>
+        <li>1–2 halaman website</li>
+        <li>Tampilan menyesuaikan kebutuhan</li>
+        <li>Request judul, tema, warna, dan teks</li>
+        <li>1 kali revisi</li>
       </ul>
-      <a class="order" href="#" onclick="order('STARTER - Rp5.000');return false;">PESAN SEKARANG</a>
+      <a class="order" href="#" onclick="order('STARTER','Rp5.000–Rp10.000');return false;">PESAN SEKARANG</a>
     </div>
 
     <div class="price-card featured reveal">
       <div class="popular">RECOMMENDED</div>
-      <h3>PROFESSIONAL</h3>
+      <h3>PROFESIONAL</h3>
       <div class="price">Rp15.000</div>
-      <p>Untuk website yang lebih lengkap.</p>
+      <p>Cocok untuk website ucapan, ulang tahun, atau menyatakan perasaan.</p>
       <ul class="features">
-        <li>Hingga 3 halaman</li>
-        <li>Desain lebih modern</li>
-        <li>Responsive HP dan laptop</li>
-        <li>Animasi sederhana</li>
-        <li>2 kali revisi minor</li>
+        <li>3–4 halaman website</li>
+        <li>Request judul, tema, warna, dan teks</li>
+        <li>Animasi halus menyesuaikan desain</li>
+        <li>2 kali revisi</li>
       </ul>
-      <a class="order" href="#" onclick="order('PROFESSIONAL - Rp15.000');return false;">PESAN SEKARANG</a>
+      <a class="order" href="#" onclick="order('PROFESIONAL','Rp15.000');return false;">PESAN SEKARANG</a>
     </div>
 
     <div class="price-card reveal">
       <h3>PREMIUM</h3>
-      <div class="price">Rp30.000</div>
-      <p>Untuk kebutuhan website custom.</p>
+      <div class="price">Rp20.000–Rp30.000</div>
+      <p>Cocok untuk game online sederhana dan toko online sederhana.</p>
       <ul class="features">
-        <li>Hingga 5 halaman</li>
-        <li>Desain premium</li>
-        <li>Animasi dan interaksi</li>
-        <li>Responsive design</li>
-        <li>3 kali revisi minor</li>
+        <li>Hingga 5 halaman website</li>
+        <li>Request judul, tema, warna, dan teks</li>
+        <li>Animasi dan interaksi menyesuaikan</li>
+        <li>3 kali revisi</li>
       </ul>
-      <a class="order" href="#" onclick="order('PREMIUM - Rp30.000');return false;">PESAN SEKARANG</a>
+      <a class="order" href="#" onclick="order('PREMIUM','Rp20.000–Rp30.000');return false;">PESAN SEKARANG</a>
     </div>
 
   </div>
   <p style="color:#a4aec2;font-size:10px;margin-top:25px;line-height:2">
-    *Harga merupakan harga awal rancangan paket. Domain khusus, hosting berbayar,
-    fitur backend, dan permintaan tambahan dapat dikenakan biaya terpisah.
-    Estimasi pengerjaan dan detail akhir disepakati sebelum pesanan dimulai.
+    *Harga akhir menyesuaikan tingkat kesulitan, fitur, dan kebutuhan website.
+    Domain khusus, hosting berbayar, dan fitur tambahan tidak otomatis termasuk.
+    Detail akhir disepakati sebelum pesanan dimulai.
   </p>
 </section>
 
@@ -635,22 +699,40 @@ footer strong { color: white; }
   <div class="section-heading reveal">
     <small>OUR WORK</small>
     <h2>Selected Projects.</h2>
-    <p>Beberapa contoh proyek yang dapat ditampilkan di sini.</p>
+    <p>Beberapa contoh website yang telah dibuat oleh MARYAM WEBSITE STUDIO.</p>
   </div>
 
   <div class="grid">
-    <div class="empty">
-      PORTFOLIO 01<br>
-      Tambahkan screenshot website buatanmu di sini.
-    </div>
-    <div class="empty">
-      PORTFOLIO 02<br>
-      Tambahkan screenshot website buatanmu di sini.
-    </div>
-    <div class="empty">
-      PORTFOLIO 03<br>
-      Tambahkan screenshot website buatanmu di sini.
-    </div>
+    <article class="portfolio-card reveal">
+      <a href="https://open-world-racing.netlify.app/" target="_blank" rel="noopener noreferrer" aria-label="Kunjungi proyek Open World Racing">
+        <div class="portfolio-preview"><span>OPEN WORLD<br>RACING</span></div>
+      </a>
+      <div class="portfolio-info">
+        <h3>OPEN WORLD RACING</h3>
+        <p>Game racing dengan menu, level, shop, garage, skin, dan missions.</p>
+        <a class="portfolio-visit" href="https://open-world-racing.netlify.app/" target="_blank" rel="noopener noreferrer">VISIT PROJECT ↗</a>
+      </div>
+    </article>
+    <article class="portfolio-card reveal">
+      <a href="https://open-world-racing.netlify.app/" target="_blank" rel="noopener noreferrer" aria-label="Kunjungi gameplay Open World Racing">
+        <div class="portfolio-preview"><span>RACING<br>GAMEPLAY</span></div>
+      </a>
+      <div class="portfolio-info">
+        <h3>RACING GAMEPLAY</h3>
+        <p>Tampilan gameplay dengan lintasan, kendaraan, indikator, dan kontrol permainan.</p>
+        <a class="portfolio-visit" href="https://open-world-racing.netlify.app/" target="_blank" rel="noopener noreferrer">VISIT PROJECT ↗</a>
+      </div>
+    </article>
+    <article class="portfolio-card reveal">
+      <a href="https://httpss-letter-0268.netlify.app/" target="_blank" rel="noopener noreferrer" aria-label="Kunjungi proyek Letter">
+        <div class="portfolio-preview"><span>LETTER</span></div>
+      </a>
+      <div class="portfolio-info">
+        <h3>LETTER</h3>
+        <p>Website surat digital untuk menulis pesan dan memilih warna amplop.</p>
+        <a class="portfolio-visit" href="https://httpss-letter-0268.netlify.app/" target="_blank" rel="noopener noreferrer">VISIT PROJECT ↗</a>
+      </div>
+    </article>
   </div>
 </section>
 
@@ -681,7 +763,7 @@ footer strong { color: white; }
     <div class="step-num">03</div>
     <div>
       <h3>Proses Pembuatan</h3>
-      <p>Website dibuat berdasarkan kesepakatan fitur dan desain.</p>
+      <p>Konfirmasi fitur, harga akhir, dan waktu pengerjaan sebelum pesanan dimulai.</p>
     </div>
   </div>
 
@@ -702,8 +784,10 @@ footer strong { color: white; }
       Wujudkan ide digitalmu bersama<br>
       MARYAM WEBSITE STUDIO.
     </p>
-    <a href="#" onclick="order('KONSULTASI WEBSITE');return false;"
-       class="primary">HUBUNGI KAMI →</a>
+    <div class="contact-buttons">
+      <a href="https://wa.me/6281401945506" target="_blank" rel="noopener noreferrer" class="primary">HUBUNGI ADMIN</a>
+      <a href="https://wa.me/6285775888980" target="_blank" rel="noopener noreferrer" class="primary">CUSTOMER SERVICE</a>
+    </div>
   </div>
 </section>
 
@@ -712,29 +796,26 @@ footer strong { color: white; }
     <strong>MARYAM WEBSITE STUDIO.</strong><br>
     Your Ideas. Our Digital Creation.
   </div>
-  <div>© 2026 MARYAM WEBSITE STUDIO. ALL RIGHTS RESERVED.</div>
+  <div class="footer-contact">
+    <div>ADMIN: <a href="https://wa.me/6281401945506">0814-0194-5506</a></div>
+    <div>CS: <a href="https://wa.me/6285775888980">0857-7588-8980</a></div>
+    <div>© 2026 MARYAM WEBSITE STUDIO. ALL RIGHTS RESERVED.</div>
+  </div>
 </footer>
 
+<div class="floating-contact">
+  <a href="https://wa.me/6281401945506" target="_blank" rel="noopener noreferrer">ADMIN WHATSAPP</a>
+  <a href="https://wa.me/6285775888980" target="_blank" rel="noopener noreferrer">CS WHATSAPP</a>
+</div>
+
 <script>
-// GANTI NOMOR INI DENGAN NOMOR WHATSAPP BISNISMU.
-// Gunakan kode negara 62 tanpa tanda +.
-const whatsappNumber = "628XXXXXXXXXX";
+const ADMIN = "6281401945506";
+const CS = "6285775888980";
 
-function order(packageName) {
-  if (whatsappNumber.includes("X")) {
-    alert("Nomor WhatsApp belum diatur. Silakan isi nomor WhatsApp di kode website.");
-    return;
-  }
-
-  const message =
-    "Halo MARYAM WEBSITE STUDIO! Saya ingin memesan: " +
-    packageName +
-    ". Boleh saya konsultasi terlebih dahulu?";
-
-  const url = "https://wa.me/" + whatsappNumber +
-    "?text=" + encodeURIComponent(message);
-
-  window.open(url, "_blank");
+function order(packageName, price) {
+  const message = `HALO MARYAM WEBSITE STUDIO!\n\nSaya tertarik memesan jasa pembuatan website.\n\nPAKET: ${packageName}\nHARGA: ${price}\n\nSaya ingin konsultasi mengenai judul, tema, warna, fitur, dan isi website. Mohon informasi lebih lanjut. Terima kasih!`;
+  const destination = confirm("PILIH TUJUAN PEMESANAN:\n\nOK = ADMIN\nCANCEL = CUSTOMER SERVICE") ? ADMIN : CS;
+  window.open("https://wa.me/" + destination + "?text=" + encodeURIComponent(message), "_blank", "noopener");
 }
 
 // Animasi saat elemen masuk layar
